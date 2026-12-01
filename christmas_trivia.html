@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payments Advisors Christmas Trivia</title>
+<style>
+:root{
+  --bg:#fbf4ea; --bg2:#fff; --ink:#2b1d1d; --muted:#7a6a68; --red:#c62d3a; --green:#1f6b45;
+  --gold:#c99a1c; --line:#e6d8c6; --ok:#1f8a4f; --bad:#c62d3a; --chip:#f3e6d3;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f2a1f; --bg2:#173828; --ink:#f7efe2; --muted:#b9c9bd; --red:#ef5a66; --green:#5fcf94;
+    --gold:#f2c94c; --line:#2b5640; --ok:#5fcf94; --bad:#ff7b86; --chip:#204a36;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f2a1f; --bg2:#173828; --ink:#f7efe2; --muted:#b9c9bd; --red:#ef5a66; --green:#5fcf94;
+  --gold:#f2c94c; --line:#2b5640; --ok:#5fcf94; --bad:#ff7b86; --chip:#204a36;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-20px;color:var(--gold);opacity:.5;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,5vw,38px);margin:4px 0;color:var(--red);text-align:center}
+h2{font-family:Georgia,serif;margin:0 0 8px}
+.sub{text-align:center;color:var(--muted);margin:0 0 16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:12px 18px;background:var(--red);color:#fff;font-weight:700}
+button.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+button.green{background:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.green{color:#0f2a1f}}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:130px;font-family:Consolas,monospace;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.prog{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.bar{height:8px;background:var(--chip);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s}
+.q{font-family:Georgia,serif;font-size:clamp(20px,4.4vw,26px);margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-bottom:6px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:var(--bg);text-align:left;color:var(--ink);font-weight:400;width:100%;font-size:17px}
+.opt span{background:var(--green);color:#fff;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-weight:800;flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt span{color:#0f2a1f}}
+button.opt{cursor:pointer}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.opt.wrongpick{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.code{font-family:Consolas,monospace;font-size:13px;word-break:break-all;background:var(--bg);border:1px dashed var(--gold);border-radius:10px;padding:12px;margin:10px 0}
+.msg{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700}
+.msg.ok{background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.msg.bad{background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
+.center{text-align:center}
+.big{font-size:clamp(34px,9vw,60px);font-weight:800;color:var(--gold);margin:4px 0}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:22px 0 10px;min-height:250px}
+.pod{width:min(30%,170px);text-align:center}
+.pod .n{font-weight:800;margin-bottom:4px;word-break:break-word}
+.pod .s{color:var(--muted);font-size:14px;margin-bottom:6px}
+.pod .blk{border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:34px;color:#fff;animation:rise .8s ease-out both}
+.p1 .blk{height:170px;background:linear-gradient(var(--gold),#a97c10)}
+.p2 .blk{height:120px;background:linear-gradient(#a9b4bf,#76828e)}
+.p3 .blk{height:85px;background:linear-gradient(#c98a5a,#98623a)}
+@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.tie{color:var(--red);font-size:13px;font-weight:700}
+ol.rank{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+ol.rank li{display:flex;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.review{display:grid;gap:8px;margin-top:10px;text-align:left}
+.review div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.foot{text-align:center;margin-top:18px}
+.foot a{color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>🎄 Christmas Trivia 🎄</h1>
+  <p class="sub">Payments Advisors’ Virtual Christmas Party</p>
+  <div id="app"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+var QUESTIONS = [
+ {q:"Which country is credited with starting the Christmas tree tradition?",o:["Germany","Canada","Italy","Sweden"],a:0},
+ {q:"How many reindeer pull Santa’s sleigh, not counting Rudolph?",o:["6","8","9","12"],a:1},
+ {q:"What is the traditional Filipino star-shaped Christmas lantern called?",o:["Parol","Salakot","Banderitas","Tinikling"],a:0},
+ {q:"What is the series of nine dawn masses before Christmas in the Philippines called?",o:["Salubong","Simbang Gabi","Pasyon","Flores de Mayo"],a:1},
+ {q:"Which Dickens character famously says “Bah! Humbug!”?",o:["Bob Cratchit","Jacob Marley","Ebenezer Scrooge","Tiny Tim"],a:2},
+ {q:"What do the Three Wise Men bring to baby Jesus?",o:["Gold, frankincense and myrrh","Silver, spices and silk","Gold, incense and wine","Frankincense, bread and oil"],a:0},
+ {q:"On the first day of Christmas, my true love gave to me…",o:["Two turtle doves","A golden ring","A partridge in a pear tree","Three French hens"],a:2},
+ {q:"Which movie features a boy named Kevin McCallister left home alone?",o:["Elf","Home Alone","The Santa Clause","Jingle All the Way"],a:1},
+ {q:"Who wrote the music for the ballet “The Nutcracker”?",o:["Mozart","Beethoven","Tchaikovsky","Vivaldi"],a:2},
+ {q:"The poinsettia, a popular Christmas plant, is native to which country?",o:["Mexico","Finland","Brazil","Australia"],a:0},
+ {q:"Who created the Grinch?",o:["Roald Dahl","Dr. Seuss","Hans Christian Andersen","Clement Moore"],a:1},
+ {q:"Which singer made the best-selling single “White Christmas” famous?",o:["Frank Sinatra","Elvis Presley","Bing Crosby","Nat King Cole"],a:2},
+ {q:"What is the Filipino Christmas Eve midnight feast called?",o:["Salu-salo","Noche Buena","Handaan","Media Noche"],a:1},
+ {q:"Which plant is traditionally hung overhead for a Christmas kiss?",o:["Holly","Ivy","Mistletoe","Pine"],a:2},
+ {q:"Who stars as Buddy in the movie “Elf”?",o:["Jim Carrey","Will Ferrell","Tim Allen","Steve Martin"],a:1}
+];
+var POINTS=10, N=QUESTIONS.length, L=["A","B","C","D"];
+var app=document.getElementById("app"), foot=document.getElementById("foot");
+var g={name:"",i:0,ans:[],ms:0,qStart:0,done:false,code:""};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+(function(){var s=document.getElementById("snow"),h="";
+ for(var k=0;k<22;k++){h+='<i style="left:'+(Math.random()*100)+'%;font-size:'+(10+Math.random()*16)+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+(Math.random()*12)+'s">❄</i>';}
+ s.innerHTML=h;})();
+
+/* ----- result code ----- */
+function chk(str){var h=5381;for(var i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))>>>0;}return h.toString(36).slice(-4).toUpperCase();}
+function makeCode(name,letters,secs){var base=name+"~"+letters+"~"+secs;return base+"~"+chk("xmas26|"+base);}
+function parseCode(line){
+  var p=line.trim().split("~"); if(p.length!==4) return null;
+  var name=p[0].trim(), letters=p[1].toUpperCase(), secs=parseInt(p[2],10), c=p[3].trim().toUpperCase();
+  if(!name||letters.length!==N||!/^[ABCD]+$/.test(letters)||isNaN(secs)) return null;
+  if(chk("xmas26|"+p[0]+"~"+p[1]+"~"+p[2])!==c) return null;
+  var s=0; for(var i=0;i<N;i++){ if(L.indexOf(letters[i])===QUESTIONS[i].a) s+=POINTS; }
+  return {name:name,score:s,secs:secs};
+}
+function rankList(list){
+  return list.slice().sort(function(a,b){return b.score-a.score||a.secs-b.secs||a.name.localeCompare(b.name);});
+}
+function podiumHTML(r){
+  function pod(i,cls,medal){var p=r[i]; if(!p) return "";
+    var tie=(r[i-1]&&r[i-1].score===p.score&&r[i-1].secs===p.secs)||(r[i+1]&&r[i+1].score===p.score&&r[i+1].secs===p.secs);
+    return '<div class="pod '+cls+'"><div class="n">'+esc(p.name)+'</div><div class="s">'+p.score+' pts · '+p.secs+'s'+(tie?'<br><span class="tie">exact tie</span>':'')+'</div><div class="blk">'+medal+'</div></div>';}
+  return '<div class="podium">'+pod(1,"p2","🥈")+pod(0,"p1","🥇")+pod(2,"p3","🥉")+'</div>';
+}
+
+/* ----- routing ----- */
+function route(){ if(location.hash==="#host") renderHost(); else renderGame(); }
+window.addEventListener("hashchange",route);
+function setFoot(host){
+  foot.innerHTML=host?'<a id="ft">← Back to the game</a>':'<a id="ft">Host: tally results</a>';
+  document.getElementById("ft").onclick=function(){location.hash=host?"home":"host";};
+}
+
+/* ----- player ----- */
+function renderGame(){
+  setFoot(false);
+  if(g.done) return renderResult();
+  if(!g.name) return renderStart();
+  renderQuestion();
+}
+function renderStart(){
+  app.innerHTML='<div class="card"><h2>Join the game 🎅</h2>'+
+   '<p class="hint" style="margin-top:0">'+N+' multiple-choice questions. Type your name, answer at your own pace, and send your result code to the host at the end. Don’t go back or refresh, or you’ll lose your progress.</p>'+
+   '<div class="row" style="margin-top:12px"><input id="nm" placeholder="Your name" maxlength="24" autocomplete="off"></div>'+
+   '<div class="row" style="margin-top:12px"><button class="green" id="go">Start</button></div></div>';
+  var inp=document.getElementById("nm"); var sv=store("xmas_trivia_name"); if(sv) inp.value=sv;
+  function go(){var v=inp.value.replace(/[~\n\r]/g," ").trim().slice(0,24); if(!v){inp.focus();return;} store("xmas_trivia_name",v);
+    g={name:v,i:0,ans:[],ms:0,qStart:Date.now(),done:false,code:""}; renderQuestion();}
+  document.getElementById("go").onclick=go; inp.onkeydown=function(e){if(e.key==="Enter")go();};
+}
+function renderQuestion(){
+  var q=QUESTIONS[g.i]; g.qStart=Date.now();
+  app.innerHTML='<div class="card"><div class="prog"><span>Question '+(g.i+1)+' of '+N+'</span><span>'+esc(g.name)+'</span></div>'+
+   '<div class="bar"><div style="width:'+(g.i/N*100)+'%"></div></div><p class="q">'+esc(q.q)+'</p><div class="opts">'+
+   q.o.map(function(t,k){return '<button class="opt" data-k="'+k+'"><span>'+L[k]+'</span>'+esc(t)+'</button>';}).join("")+'</div>'+
+   '<p class="hint">Tap an answer (or press A, B, C, D). Answers are locked once you tap.</p></div>';
+  Array.prototype.forEach.call(app.querySelectorAll("button.opt"),function(b){b.onclick=function(){pick(+b.dataset.k);};});
+}
+var locking=false;
+function pick(k){
+  if(locking||g.done||!g.name) return; locking=true;
+  g.ans.push(k); g.ms+=Date.now()-g.qStart; g.i++;
+  setTimeout(function(){locking=false;},250);
+  if(g.i>=N){ finish(); } else renderQuestion();
+}
+document.addEventListener("keydown",function(e){
+  if(location.hash==="#host"||g.done||!g.name) return;
+  if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")) return;
+  var k=L.indexOf((e.key||"").toUpperCase()); if(k>=0) pick(k);
+});
+function finish(){
+  var letters=g.ans.map(function(k){return L[k];}).join(""), secs=Math.round(g.ms/1000);
+  g.code=makeCode(g.name,letters,secs); g.done=true; renderResult();
+}
+function renderResult(){
+  var score=0, letters=g.ans.map(function(k){return L[k];});
+  g.ans.forEach(function(k,i){if(k===QUESTIONS[i].a)score+=POINTS;});
+  app.innerHTML='<div class="card center"><h2>🎉 You’re done, '+esc(g.name)+'!</h2><p class="big">'+score+' / '+(N*POINTS)+'</p>'+
+   '<p class="hint">Time: '+Math.round(g.ms/1000)+' seconds (used to break ties)</p></div>'+
+   '<div class="card"><h2>Send this code to the host</h2><p class="hint" style="margin-top:0">Copy it and paste it in the party chat. The host tallies everyone’s codes to find the top 3.</p>'+
+   '<div class="code" id="code">'+esc(g.code)+'</div><div class="row"><button class="green" id="copy">Copy my code</button></div><p class="hint" id="cmsg"></p></div>'+
+   '<div class="card"><h2>Review</h2><div class="review">'+QUESTIONS.map(function(q,i){
+      var ok=g.ans[i]===q.a; return '<div>'+(ok?'✅':'❌')+' <b>'+(i+1)+'.</b> '+esc(q.q)+'<br>Your answer: '+L[g.ans[i]]+' – '+esc(q.o[g.ans[i]])+(ok?'':'<br>Correct: '+L[q.a]+' – '+esc(q.o[q.a]))+'</div>';}).join("")+'</div></div>';
+  document.getElementById("copy").onclick=function(){
+    var m=document.getElementById("cmsg");
+    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById("code"));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Code selected. Press and hold, then choose Copy.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(g.code).then(function(){m.textContent="Copied! Now paste it in the chat.";},fallback);} else fallback();
+  };
+}
+
+/* ----- host tally ----- */
+function renderHost(){
+  setFoot(true);
+  app.innerHTML='<div class="card"><h2>Host tally</h2><p class="hint" style="margin-top:0">Paste the players’ result codes here, one per line. Scores are recalculated from their answers. Ranking uses points first, then the fastest total time.</p>'+
+   '<textarea id="codes" placeholder="Name~ABCDABCDABCDABC~210~X1Y2"></textarea>'+
+   '<div class="row" style="margin-top:10px"><button class="alt" id="clr">Clear</button></div></div><div id="out"></div>';
+  var ta=document.getElementById("codes"); ta.value=store("xmas_trivia_codes")||"";
+  function calc(){
+    store("xmas_trivia_codes",ta.value);
+    var lines=ta.value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean), seen={}, ok=[], bad=[], dup=[];
+    lines.forEach(function(l){var p=parseCode(l); if(!p){bad.push(l);return;} var key=p.name.toLowerCase(); if(seen[key]){dup.push(p.name);return;} seen[key]=1; ok.push(p);});
+    var r=rankList(ok), h="";
+    if(!r.length){document.getElementById("out").innerHTML=(bad.length?'<div class="msg bad">'+bad.length+' code(s) couldn’t be read. Ask the player to copy it again.</div>':'<div class="card center hint">No results yet.</div>');return;}
+    h='<div class="card center"><h2>🎉 Trivia Winners 🎉</h2>'+podiumHTML(r)+'</div>'+
+      '<div class="card"><h2>All results ('+r.length+')</h2><ol class="rank">'+r.map(function(p,i){return '<li><span>'+(i+1)+'. '+esc(p.name)+'</span><b>'+p.score+' pts · '+p.secs+'s</b></li>';}).join("")+'</ol></div>';
+    if(dup.length) h+='<div class="msg">Ignored repeat submissions from: '+dup.map(esc).join(", ")+' (first code counts).</div>';
+    if(bad.length) h+='<div class="msg bad">'+bad.length+' code(s) couldn’t be read (typo or incomplete copy).</div>';
+    document.getElementById("out").innerHTML=h;
+  }
+  ta.oninput=calc; document.getElementById("clr").onclick=function(){if(confirm("Clear all pasted codes?")){ta.value="";calc();}};
+  calc();
+}
+route();
+</script>
+</body>
+</html>
